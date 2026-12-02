@@ -1,0 +1,48 @@
+feature,area,priority,original,clone,notes
+"Video upload (drag-drop, file picker, Dropbox, camera, YouTube link)",upload,must,yes,no,MP4/MOV/AVI/WebM + audio files; local storage only
+Automatic speech-to-text transcription,subtitles,must,yes,no,Local Whisper instead of Veed's model; language + region picker
+AI subtitles with timestamps,subtitles,must,yes,no,Line-level timestamps; word-level where the model provides them
+Editable subtitle text,subtitles,must,yes,no,Inline text editing; edits preview live on the canvas
+Subtitle timeline + video preview,editor,must,yes,no,Subtitle blocks on the timeline; live preview canvas with play/pause/scrub
+Caption styles and fonts,styling,must,yes,no,Preset style cards; font and size pickers; original presets not Veed's
+Text colours backgrounds and positioning,styling,must,yes,no,Text/background/highlight colour pickers; position control incl. safe-area aware
+Word highlighting and caption animations,styling,must,yes,no,"Karaoke-style, box highlight, dynamic word-pop synced to speech"
+SRT and VTT export,export,must,yes,no,Standard SRT with line timestamps; WebVTT for HTML5 players
+Export video with burned-in subtitles,export,must,yes,no,Burn Subtitles toggle; FFmpeg render with styled ASS subtitles
+Common video format support,upload,must,yes,no,MP4/MOV/AVI/WebM in; MP4 out
+Manual subtitle entry,subtitles,should,yes,no,Type lines; Enter creates a new line; timing by dragging blocks
+Upload SRT/VTT subtitle file,subtitles,should,yes,no,"Strict SRT validation (number, non-identical start/end, blank line)"
+Subtitle translation,subtitles,should,yes,no,"Multi-language tracks; v1 ships a free-tier subset only, no paid MT API"
+Speaker detection and speaker styles,subtitles,should,yes,no,Per-speaker styles; local diarization or manual speaker labels at v1
+Edit with Script (text-based editing),editor,should,yes,no,Deleting words in the transcript trims the matching video; auto subtitles only
+Low-confidence word flagging,subtitles,should,yes,no,Uncertain words highlighted for quick review and correction
+TXT transcript export,export,should,yes,no,Plain-text transcript; video-to-text for blog/social copy
+Brand kits,styling,should,yes,no,"Logo, brand fonts and colours reusable across projects"
+Templates,editor,should,yes,no,"Preset project templates by use case (social, ad, tutorial)"
+Aspect ratio and resize for platforms,editor,should,yes,no,16:9 / 9:16 / 1:1 / custom canvas sizes
+Prompt-based style editing,editor,should,yes,no,"Plain-language style commands; rule-based locally, no LLM API"
+Project dashboard (save/load/recent),dashboard,should,yes,no,"Recent projects, folders, local persistence (IndexedDB/SQLite)"
+Trim split and cut clips on timeline,editor,should,yes,no,Drag edges to trim; split tool; cuts before subtitling to keep timestamps in sync
+Multiple subtitle tracks,subtitles,could,yes,no,Per-language tracks with activation per export
+Subtitles API (programmatic endpoint),api,could,yes,no,"Local endpoint instead of fal.ai; video in, captioned MP4 out"
+Mobile app,mobile,could,yes,no,Responsive web first; native app only if the web core proves out
+Stock media library,media,could,yes,no,"Only free/open-licensed media, never Veed's licensed catalogue"
+Audio cleanup with FFmpeg filters,editor,could,yes,no,"Noise reduction and volume normalisation via FFmpeg, not a proprietary model"
+Text overlays elements and stickers,editor,could,yes,no,"Titles, shapes, stickers on the timeline"
+Transitions and filters,editor,could,yes,no,Clip transitions and colour filters
+Screen and webcam recording,upload,could,yes,no,In-browser recording via MediaRecorder
+Team workspaces and collaboration,teams,could,yes,no,Shared folders and review links; no paid auth service
+Account and cloud sync,dashboard,could,yes,no,Free-tier hosting only; local-first with optional sync
+Keyboard shortcuts,editor,could,yes,no,"Split, play/pause, nudge, save"
+Social export presets per platform,export,could,yes,no,YouTube Shorts / Reels / TikTok presets (resolution + aspect + length)
+Subtitle timing shift and offset controls,subtitles,could,yes,no,Shift all lines +/- ms; per-line nudge
+Batch captioning queue,subtitles,could,yes,no,Queue several videos for transcription in sequence
+Veed stock video image audio library,media,skip,yes,no,Licensed content; cannot be cloned
+Fabric AI talking videos and avatars,ai,skip,yes,no,Proprietary model; out of scope
+AI dubbing and voice cloning,ai,skip,yes,no,Proprietary paid-inference models; out of scope
+Proprietary AI models (Magic Cut eye contact clean audio),ai,skip,yes,no,"Veed-owned models; FFmpeg filters are the free alternative, not the same feature"
+Veed brand logos trademarks copy testimonials,brand,skip,yes,no,Clean-room rule; original branding only
+Hosted render farm and fal.ai Subtitles API,infra,skip,yes,no,Veed infrastructure; clone renders locally with FFmpeg
+App Store billing and in-app purchases,billing,skip,yes,no,Apple/Google paywalls; clone is free with no billing
+SSO reviewers enterprise team controls,teams,skip,yes,no,Depends on Veed's network and enterprise contracts
+Hosted video pages embeds branded hosting,sharing,skip,yes,no,Veed-hosted sharing; clone exports files for the user to host

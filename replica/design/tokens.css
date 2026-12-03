@@ -1,0 +1,149 @@
+/* AutoCaption Studio — design tokens as CSS custom properties.
+   Generated from replica/design/tokens.json. Light is the default (:root);
+   dark is [data-theme="dark"] on <html>. Components use the --ds-* variables
+   (via Tailwind, see tailwind-mapping.md), never raw hex.
+   The accent values are NEUTRAL placeholders until replica-brand assigns
+   the product's own signature colour. */
+
+:root {
+  /* colour roles — light theme */
+  --ds-bg: #ffffff;
+  --ds-surface: #f5f6f8;
+  --ds-surface-raised: #ffffff;
+  --ds-surface-sunken: #eceef1;
+  --ds-border: #e2e5ea;
+  --ds-border-input: #6e757f;
+  --ds-text: #17191d;
+  --ds-text-muted: #5b6470;
+  --ds-accent: #46536a;
+  --ds-accent-hover: #38415a;
+  --ds-accent-soft: #e9ecf0;
+  --ds-on-accent: #ffffff;
+  --ds-danger: #c22e2e;
+  --ds-danger-surface: #fdecec;
+  --ds-success: #1e7a4c;
+  --ds-success-surface: #e9f4ed;
+  --ds-warning: #92400e;
+  --ds-warning-surface: #fdf3e3;
+  --ds-backdrop: rgba(16, 24, 40, 0.4);
+
+  /* type */
+  --ds-font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ds-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* spacing (4px base), radius, shadow, motion */
+  --ds-space-0: 0;
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+  --ds-space-12: 48px;
+  --ds-space-16: 64px;
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 10px;
+  --ds-radius-lg: 16px;
+  --ds-radius-pill: 999px;
+  --ds-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.10);
+  --ds-shadow-pop: 0 12px 32px rgba(16, 24, 40, 0.16);
+  --ds-shadow-modal: 0 24px 48px rgba(16, 24, 40, 0.24);
+  --ds-motion-fast: 120ms;
+  --ds-motion-base: 200ms;
+  --ds-motion-slow: 300ms;
+  --ds-motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* layout */
+  --ds-header-height: 56px;
+  --ds-tool-rail-width: 64px;
+  --ds-panel-width: 320px;
+  --ds-sidebar-width: 240px;
+}
+
+[data-theme="dark"] {
+  /* colour roles — dark theme (only colours change; type/spacing/radius/shadow/motion are shared) */
+  --ds-bg: #101216;
+  --ds-surface: #171a1f;
+  --ds-surface-raised: #20242b;
+  --ds-surface-sunken: #0b0d10;
+  --ds-border: #272c34;
+  --ds-border-input: #707a87;
+  --ds-text: #f2f4f7;
+  --ds-text-muted: #9aa3af;
+  --ds-accent: #9aa5b5;
+  --ds-accent-hover: #aab4c2;
+  --ds-accent-soft: #222834;
+  --ds-on-accent: #101216;
+  --ds-danger: #f27a7a;
+  --ds-danger-surface: #2b1618;
+  --ds-success: #4ade80;
+  --ds-success-surface: #122a1c;
+  --ds-warning: #fbbf24;
+  --ds-warning-surface: #2a2110;
+  --ds-backdrop: rgba(0, 0, 0, 0.6);
+
+  /* shadows need more lift on dark so floating surfaces read as raised */
+  --ds-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.5);
+  --ds-shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --ds-shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.6);
+}
+
+/* Base: the app is a full-height editor shell, not a document page. */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* One focus style everywhere: a 2px accent ring, always visible on keyboard
+   navigation, never removed. Mouse users never see it (focus-visible). */
+:focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 2px;
+  border-radius: var(--ds-radius-sm);
+}
+
+/* Selection uses the accent wash so it reads in both themes. */
+::selection {
+  background: var(--ds-accent-soft);
+  color: var(--ds-text);
+}
+
+/* Thin, theme-aware scrollbars for panels and the timeline. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ds-border-input) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--ds-border-input);
+  border-radius: var(--ds-radius-pill);
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Motion: everything animates at base speed or faster, and all of it stops
+   under prefers-reduced-motion (karaoke/word-pop preview animations included). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
